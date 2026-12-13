@@ -1,0 +1,1272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AIM-X PRO — Buy/Sell Signal &amp; Trading Analysis Software</title>
+<meta name="description" content="AIM-X PRO is an advanced buy/sell signal and trading analysis platform built for intraday, positional, NSE, options, futures and commodity traders." />
+<meta property="og:title" content="AIM-X PRO — Smarter Trading. Greater Possibilities." />
+<meta property="og:description" content="Advanced buy/sell signal & trading analysis software for active traders." />
+<meta property="og:image" content="__BANNER__" />
+<link rel="icon" href="__ICON__" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --ink:#050a15;
+    --ink-soft:#08101f;
+    --panel:#0b1526;
+    --brand:#38bdf8;
+    --brand-deep:#0284c7;
+    --mint:#34d399;
+    --text:#eef4fb;
+    --muted:#93a6bd;
+    --line:rgba(255,255,255,.10);
+    --radius:16px;
+    --font-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --font-display:'Sora',var(--font-sans);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;color-scheme:dark}
+  body{
+    margin:0;background:var(--ink);color:var(--text);
+    font-family:var(--font-sans);font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:var(--font-display);letter-spacing:-.02em;margin:0;line-height:1.12}
+  p{margin:0}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  button{font-family:inherit}
+  ::selection{background:rgba(56,189,248,.35)}
+
+  .bg-decor{position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--ink)}
+  .bg-decor::before{
+    content:"";position:absolute;inset:0;
+    background-image:linear-gradient(to right,rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.045) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);
+  }
+  .bg-decor::after{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(38rem 38rem at 50% -8rem,rgba(56,189,248,.20),transparent 70%),
+      radial-gradient(26rem 26rem at -6rem 40%,rgba(29,78,216,.22),transparent 70%),
+      radial-gradient(30rem 30rem at 105% 95%,rgba(34,211,238,.10),transparent 70%);
+  }
+
+  .wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 22px}
+  @media(min-width:640px){.wrap{padding:0 32px}}
+
+  /* ---------- header ---------- */
+  .topbar{display:none;border-bottom:1px solid rgba(255,255,255,.06);background:rgba(5,10,21,.8);backdrop-filter:blur(12px);font-size:12px;color:var(--muted)}
+  @media(min-width:768px){.topbar{display:block}}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:36px;gap:16px}
+  .topbar-group{display:flex;align-items:center;gap:20px}
+  .topbar a,.topbar span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .topbar a:hover{color:var(--text)}
+  .topbar svg{color:var(--brand)}
+
+  .site-header{position:sticky;top:0;z-index:40;border-bottom:1px solid transparent;transition:background .3s,border-color .3s,box-shadow .3s}
+  .site-header.scrolled{background:rgba(5,10,21,.88);border-bottom-color:var(--line);backdrop-filter:blur(16px);box-shadow:0 18px 40px -28px rgba(56,189,248,.6)}
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{width:40px;height:40px;border-radius:12px;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+  .brand-name{font-family:var(--font-display);font-size:18px;font-weight:700;letter-spacing:-.01em;display:block}
+  .brand-sub{display:block;margin-top:4px;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:rgba(125,211,252,.8);font-weight:500}
+  .nav{display:none;align-items:center;gap:4px}
+  @media(min-width:1024px){.nav{display:flex}}
+  .nav a{position:relative;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--muted);transition:color .2s}
+  .nav a:hover,.nav a.active{color:#fff}
+  .nav a.active::after{content:"";position:absolute;left:16px;right:16px;bottom:-2px;height:1px;background:linear-gradient(to right,transparent,#38bdf8,transparent)}
+  .header-actions{display:flex;align-items:center;gap:8px}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;border:1px solid transparent;font-weight:600;font-size:14px;padding:0 22px;height:42px;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s;background:none;color:inherit}
+  .btn svg{flex-shrink:0}
+  .btn-primary{background:var(--brand);color:var(--ink);box-shadow:0 16px 36px -16px rgba(56,189,248,.9)}
+  .btn-primary:hover{background:#7dd3fc}
+  .btn-ghost{border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.05)}
+  .btn-ghost:hover{background:rgba(255,255,255,.10)}
+  .btn-white{background:#fff;color:var(--ink)}
+  .btn-white:hover{background:#e0f2fe}
+  .btn-sm{height:38px;padding:0 18px;font-size:13px}
+  .btn-lg{height:48px;padding:0 26px;font-size:15px}
+  .btn-block{width:100%}
+  .hdr-demo{display:none}
+  @media(min-width:640px){.hdr-demo{display:inline-flex}}
+
+  .menu-btn{display:grid;place-items:center;width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);cursor:pointer}
+  @media(min-width:1024px){.menu-btn{display:none}}
+
+  .mobile-menu{position:fixed;inset:0 0 0 auto;z-index:60;width:86vw;max-width:340px;background:var(--panel);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .3s ease;display:flex;flex-direction:column;padding:22px}
+  .mobile-menu.open{transform:none}
+  .mobile-menu .mm-close{align-self:flex-end;background:none;border:0;color:var(--muted);cursor:pointer;padding:6px}
+  .mobile-menu nav{display:flex;flex-direction:column;gap:4px;margin-top:14px}
+  .mobile-menu nav a{padding:12px 14px;border-radius:12px;font-size:14px;font-weight:500;color:var(--muted)}
+  .mobile-menu nav a.active{background:rgba(56,189,248,.12);color:#7dd3fc}
+  .mobile-menu .mm-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:12px}
+  .scrim{position:fixed;inset:0;z-index:55;background:rgba(2,6,15,.7);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .3s}
+  .scrim.open{opacity:1;pointer-events:auto}
+
+  /* ---------- shared bits ---------- */
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(56,189,248,.2);background:rgba(56,189,248,.06);border-radius:999px;padding:5px 12px;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#7dd3fc}
+  .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brand)}
+  .grad{background:linear-gradient(to right,#fff,#e0f2fe 40%,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .section{padding:64px 0}
+  .section-head{display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center;margin-bottom:48px}
+  .section-head.left{align-items:flex-start;text-align:left;margin-bottom:0}
+  .section-head h2{font-size:30px;max-width:640px;text-wrap:balance}
+  @media(min-width:640px){.section-head h2{font-size:38px}}
+  .section-head p{max-width:640px;font-size:15px;color:var(--muted)}
+
+  .card{border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:var(--radius);padding:24px}
+  .card-hover{transition:transform .3s,border-color .3s,background .3s}
+  .card-hover:hover{transform:translateY(-4px);border-color:rgba(56,189,248,.3);background:rgba(255,255,255,.05)}
+  .icon-tile{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid rgba(56,189,248,.2);background:rgba(56,189,248,.10);color:#7dd3fc}
+  .card h3{font-size:17px;margin-top:18px}
+  .card p{margin-top:8px;font-size:14px;color:var(--muted)}
+  .muted{color:var(--muted)}
+
+  .page{display:none}
+  .page.active{display:block}
+
+  .hero{padding:48px 0 56px}
+  @media(min-width:640px){.hero{padding:64px 0 72px}}
+  .hero-grid{display:grid;gap:56px;align-items:center}
+  @media(min-width:1024px){.hero-grid{grid-template-columns:1.05fr .95fr}}
+  .hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+  .hero h1{font-size:clamp(34px,6.4vw,60px);line-height:1.04;font-weight:700;text-wrap:balance}
+  .hero-lead{max-width:36rem;font-size:16px;color:var(--muted)}
+  @media(min-width:640px){.hero-lead{font-size:18px}}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-checks{display:flex;flex-wrap:wrap;gap:8px 24px;padding-top:4px;font-size:12px;color:var(--muted)}
+  .hero-checks span{display:inline-flex;align-items:center;gap:6px}
+  .hero-checks svg{color:var(--brand)}
+
+  .terminal{position:relative;border:1px solid var(--line);background:rgba(255,255,255,.035);backdrop-filter:blur(20px);border-radius:24px;padding:12px;box-shadow:0 0 0 1px rgba(56,189,248,.22),0 20px 60px -20px rgba(56,189,248,.45)}
+  .terminal::before{content:"";position:absolute;inset:-24px;z-index:-1;border-radius:40px;background:rgba(56,189,248,.10);filter:blur(40px)}
+  .terminal-bar{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 12px}
+  .dots{display:flex;gap:6px}
+  .dots i{width:8px;height:8px;border-radius:50%;display:block}
+  .dots i:nth-child(1){background:rgba(251,113,133,.7)}
+  .dots i:nth-child(2){background:rgba(251,191,36,.7)}
+  .dots i:nth-child(3){background:rgba(52,211,153,.7)}
+  .terminal-bar span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .term-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:12px 8px 8px}
+  @media(min-width:640px){.term-stats{grid-template-columns:repeat(4,1fr)}}
+  .term-stat{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:12px;padding:8px 12px}
+  .term-stat b{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+  .term-stat strong{font-size:14px;font-weight:600}
+  .sky{color:#7dd3fc}.green{color:#6ee7b7}
+
+  .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.02);overflow:hidden;padding:12px 0}
+  .ticker-track{display:flex;gap:40px;width:max-content;animation:ticker 32s linear infinite;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .ticker-track span{display:inline-flex;align-items:center;gap:12px;white-space:nowrap}
+  .ticker-track svg{color:var(--brand)}
+  @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:24px;padding:32px;text-align:center}
+  @media(min-width:1024px){.stats{grid-template-columns:repeat(4,1fr);text-align:left}}
+  .stats b{display:block;font-family:var(--font-display);font-size:30px;font-weight:600}
+  .stats span{font-size:14px;color:var(--muted)}
+
+  .grid-3{display:grid;gap:20px}
+  @media(min-width:640px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1024px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+  .grid-2{display:grid;gap:48px;align-items:center}
+  @media(min-width:1024px){.grid-2{grid-template-columns:1fr 1fr}}
+
+  .checks{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-direction:column;gap:12px}
+  .checks li{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--muted)}
+  .checks li svg{color:#7dd3fc;flex-shrink:0;margin-top:3px}
+  .dot-check{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(56,189,248,.15);flex-shrink:0;margin-top:1px}
+
+  .steps{display:grid;gap:20px}
+  @media(min-width:768px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:linear-gradient(to bottom,rgba(255,255,255,.05),transparent)}
+  .step em{font-family:var(--font-display);font-style:normal;font-size:44px;font-weight:700;color:rgba(255,255,255,.10);line-height:1}
+  .step h3{margin-top:12px;font-size:17px}
+  .step p{margin-top:8px;font-size:14px;color:var(--muted)}
+
+  .cta-panel{position:relative;overflow:hidden;border:1px solid rgba(56,189,248,.2);border-radius:24px;padding:36px;background:linear-gradient(135deg,rgba(56,189,248,.16),var(--panel) 55%,rgba(30,64,175,.22))}
+  @media(min-width:640px){.cta-panel{padding:48px}}
+  .cta-panel::before{content:"";position:absolute;top:-96px;right:0;width:288px;height:288px;border-radius:50%;background:rgba(56,189,248,.2);filter:blur(60px)}
+  .cta-grid{position:relative;display:grid;gap:32px;align-items:center}
+  @media(min-width:1024px){.cta-grid{grid-template-columns:1.4fr 1fr}}
+  .cta-panel h2{font-size:28px;margin-top:16px}
+  @media(min-width:640px){.cta-panel h2{font-size:36px}}
+  .cta-panel p{color:rgba(224,242,254,.72);font-size:15px;margin-top:12px;max-width:34rem}
+  .cta-list{display:grid;gap:12px;font-size:14px}
+  .cta-list div{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:12px;padding:12px 16px}
+  .cta-list svg{color:#7dd3fc}
+
+  .page-hero{padding-top:56px;padding-bottom:44px}
+  @media(min-width:640px){.page-hero{padding-top:80px;padding-bottom:48px}}
+  .page-hero .inner{display:flex;flex-direction:column;align-items:flex-start;gap:20px;max-width:760px}
+  .page-hero h1{font-size:clamp(32px,5vw,48px);font-weight:700;text-wrap:balance}
+  .page-hero p{font-size:15px;color:var(--muted);max-width:640px}
+  @media(min-width:640px){.page-hero p{font-size:16px}}
+
+  .group-label{display:flex;align-items:center;gap:12px;margin:0 0 20px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(186,230,253,.8)}
+  .group-label svg{color:var(--brand)}
+  .group-label::after{content:"";flex:1;height:1px;background:linear-gradient(to right,rgba(56,189,248,.3),transparent)}
+  .group + .group{margin-top:40px}
+
+  .faq{border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:24px;padding:4px 24px}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq details:last-child{border-bottom:0}
+  .faq summary{display:flex;align-items:flex-start;gap:16px;padding:20px 0;cursor:pointer;font-weight:500;font-size:15px;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .num{font-family:ui-monospace,monospace;font-size:12px;color:rgba(56,189,248,.7);margin-top:3px}
+  .faq summary .chev{margin-left:auto;transition:transform .2s;color:var(--muted);flex-shrink:0}
+  .faq details[open] summary .chev{transform:rotate(180deg)}
+  .faq .answer{padding:0 0 20px 38px;font-size:14px;color:var(--muted)}
+
+  .form-grid{display:grid;gap:16px}
+  @media(min-width:640px){.form-grid.two{grid-template-columns:1fr 1fr}}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field label{font-size:13px;font-weight:500}
+  .field input,.field textarea,.field select{
+    width:100%;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);
+    border-radius:10px;padding:11px 13px;font-size:14px;font-family:inherit;outline:none;transition:border-color .2s,box-shadow .2s;
+  }
+  .field textarea{resize:vertical;min-height:88px}
+  .field input::placeholder,.field textarea::placeholder{color:#64748b}
+  .field input:focus,.field textarea:focus,.field select:focus{border-color:rgba(56,189,248,.6);box-shadow:0 0 0 3px rgba(56,189,248,.18)}
+  .form-note{font-size:11px;color:var(--muted);text-align:center;line-height:1.5}
+  .form-ok{display:none;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:24px 0}
+  .form-ok.show{display:flex}
+  .form-ok .tick{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:rgba(52,211,153,.15);color:#6ee7b7}
+
+  /* ---------- modal ---------- */
+  .modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:16px}
+  .modal.open{display:flex}
+  .modal-overlay{position:absolute;inset:0;background:rgba(2,6,15,.75);backdrop-filter:blur(6px)}
+  .modal-box{position:relative;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:0 40px 120px -30px rgba(0,0,0,.8);animation:pop .25s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+  .modal-head{position:relative;overflow:hidden;padding:26px 26px 22px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,rgba(56,189,248,.16),transparent 60%,rgba(29,78,216,.22))}
+  .modal-head::before{content:"";position:absolute;top:-96px;right:-64px;width:224px;height:224px;border-radius:50%;background:rgba(56,189,248,.25);filter:blur(60px)}
+  .modal-brand{position:relative;display:flex;align-items:center;gap:12px}
+  .modal-brand img{width:48px;height:48px;border-radius:12px;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+  .modal-brand small{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#7dd3fc;font-weight:500}
+  .modal-brand strong{display:block;font-family:var(--font-display);font-size:18px}
+  .modal-head h2{position:relative;display:flex;align-items:center;gap:10px;font-size:24px;margin-top:20px}
+  .modal-head h2 svg{color:var(--brand)}
+  .modal-head p{position:relative;margin-top:8px;font-size:14px;color:rgba(224,242,254,.7)}
+  .modal-pills{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;font-size:11px;color:rgba(224,242,254,.8)}
+  .modal-pills span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:999px;padding:4px 10px}
+  .modal-pills svg{color:#7dd3fc}
+  .modal-body{padding:20px 26px 26px}
+  .modal-close{position:absolute;top:14px;right:14px;z-index:2;display:grid;place-items:center;width:32px;height:32px;border-radius:8px;border:0;background:rgba(255,255,255,.06);color:var(--muted);cursor:pointer}
+  .modal-close:hover{background:rgba(255,255,255,.12);color:#fff}
+
+  /* ---------- footer ---------- */
+  .site-footer{margin-top:96px;border-top:1px solid var(--line);background:rgba(8,16,31,.6)}
+  .footer-grid{display:grid;gap:40px;padding:56px 0}
+  @media(min-width:768px){.footer-grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:1024px){.footer-grid{grid-template-columns:1.2fr 1fr 1fr 1.1fr}}
+  .footer-col h4{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(186,230,253,.8);margin-bottom:12px}
+  .footer-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:14px}
+  .footer-col a{color:var(--muted)}
+  .footer-col a:hover{color:#fff}
+  .footer-about{max-width:20rem;margin-top:16px;font-size:14px;color:var(--muted)}
+  .footer-contact{display:flex;flex-direction:column;gap:12px;font-size:14px;color:var(--muted)}
+  .footer-contact div{display:flex;align-items:flex-start;gap:10px}
+  .footer-contact svg{color:#7dd3fc;flex-shrink:0;margin-top:2px}
+  .footer-bottom{border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px;padding:22px 0;font-size:12px;color:var(--muted)}
+  @media(min-width:640px){.footer-bottom{flex-direction:row;align-items:center;justify-content:space-between}}
+  .footer-bottom p:last-child{max-width:42rem;line-height:1.6}
+  @media(min-width:640px){.footer-bottom p:last-child{text-align:right}}
+
+  .reveal{transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0s)}
+  .js .reveal:not(.in){opacity:0;transform:translateY(22px)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  .info-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .info-tile{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:var(--radius);padding:20px}
+  .info-tile small{display:block;margin-top:12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .info-tile strong,.info-tile a{display:block;margin-top:4px;font-size:14px;font-weight:500;word-break:break-word}
+  .info-tile a:hover{color:#7dd3fc}
+
+  .banner-wrap{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:rgba(255,255,255,.035);position:relative}
+  .banner-wrap img{width:100%;height:auto;display:block}
+  .banner-cap{position:absolute;left:24px;right:24px;bottom:20px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+  .banner-cap small{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#7dd3fc}
+  .banner-cap strong{font-family:var(--font-display);font-size:26px}
+  .banner-fade{position:absolute;inset:0;background:linear-gradient(to top,var(--ink),rgba(5,10,21,.2) 55%,transparent)}
+
+  .policy{border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:var(--radius);padding:24px;margin-bottom:20px}
+  .policy h2{font-size:18px}
+  .policy p{margin-top:10px;font-size:14px;color:var(--muted)}
+  .back-link{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#7dd3fc;margin-top:8px}
+  @media(max-width:1023px){.faq-layout,.contact-layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bg-decor"></div>
+
+<!-- ============ HEADER ============ -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="topbar-group">
+      <span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Sales: +91 90000 00000
+      </span>
+      <span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        Mon–Fri, 9:00 AM – 7:00 PM IST
+      </span>
+    </div>
+    <div class="topbar-group">
+      <a href="mailto:hello@aimxpro.com">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        hello@aimxpro.com
+      </a>
+      <a href="https://www.youtube.com/" target="_blank" rel="noreferrer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>
+        YouTube
+      </a>
+    </div>
+  </div>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="#home">
+      <img src="__LOGO__" alt="AIM-X PRO logo" />
+      <span>
+        <span class="brand-name">AIM-X PRO</span>
+        <span class="brand-sub">by AIM-X Technologies</span>
+      </span>
+    </a>
+    <nav class="nav" id="desktopNav">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#features" data-nav="features">Features</a>
+      <a href="#insights" data-nav="insights">Insights</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn btn-primary btn-sm hdr-demo" data-demo>Request Live Demo</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<aside class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <button class="mm-close" id="menuClose" aria-label="Close menu">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  </button>
+  <nav>
+    <a href="#home" data-nav="home">Home</a>
+    <a href="#features" data-nav="features">Features</a>
+    <a href="#insights" data-nav="insights">Insights</a>
+    <a href="#about" data-nav="about">About</a>
+    <a href="#contact" data-nav="contact">Contact</a>
+  </nav>
+  <div class="mm-foot">
+    <button class="btn btn-primary btn-block" data-demo>Request Live Demo</button>
+    <a href="tel:+919000000000" class="muted" style="display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px">+91 90000 00000</a>
+  </div>
+</aside>
+
+<main>
+<!-- ============ HOME ============ -->
+<section class="page" data-page="home">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy reveal">
+        <span class="eyebrow">Smart trading signal platform</span>
+        <h1>Advanced buy/sell signal &amp; <span class="grad">trading analysis software</span></h1>
+        <p class="hero-lead">Analyze market trends with AIM-X PRO using buy/sell signal tools, technical indicators, multi-timeframe charts and structured trade planning for intraday, options, futures, equity and commodity markets.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" data-demo>
+            Register for live demo
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <a class="btn btn-ghost btn-lg" href="#features">Explore features</a>
+        </div>
+        <div class="hero-checks">
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>Auto signals with target &amp; SL</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>Multi-timeframe analysis</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>Live demo + setup support</span>
+        </div>
+      </div>
+
+      <div class="reveal" style="--d:.12s">
+        <div class="terminal">
+          <div class="terminal-bar">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span>AIM-X PRO terminal</span>
+          </div>
+          __CHART__
+          <div class="term-stats">
+            <div class="term-stat"><b>Signal</b><strong class="sky">BUY</strong></div>
+            <div class="term-stat"><b>Confidence</b><strong class="green">High</strong></div>
+            <div class="term-stat"><b>Timeframe</b><strong>15m</strong></div>
+            <div class="term-stat"><b>Risk : Reward</b><strong>1 : 3</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker">
+    <div class="ticker-track">
+      <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8v8M19 8v8"/></svg>NSE Equity</span>
+      <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8v8M19 8v8"/></svg>Futures</span>
+      <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8v8M19 8v8"/></svg>Options</span>
+      <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8v8M19 8v8"/></svg>Commodity</span>
+      <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8v8M19 8v8"/></svg>Intraday</span>
+      <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8v8M19 8v8"/></svg>Positional / Swing</span>
+      <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8v8M19 8v8"/></svg>NSE Equity</span>
+      <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8v8M19 8v8"/></svg>Futures</span>
+      <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8v8M19 8v8"/></svg>Options</span>
+      <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8v8M19 8v8"/></svg>Commodity</span>
+      <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8v8M19 8v8"/></svg>Intraday</span>
+      <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8v8M19 8v8"/></svg>Positional / Swing</span>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-top:56px">
+    <div class="stats reveal">
+      <div><b>12+</b><span>Years of market experience</span></div>
+      <div><b>65+</b><span>Indicators &amp; tools</span></div>
+      <div><b>99.9%</b><span>Signal server uptime</span></div>
+      <div><b>Live</b><span>Demo &amp; onboarding</span></div>
+    </div>
+  </div>
+
+  <div class="section wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why choose AIM-X PRO</span>
+      <h2>Smart trading features, cleaner decisions</h2>
+      <p>Trade smarter with auto buy/sell signals, structured technical analysis, sound alerts and clear risk-control tools.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card card-hover reveal">
+        <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span>
+        <h3>Auto buy/sell signals</h3>
+        <p>Clear chart markers for entry, exit, target and stop-loss so you never second-guess a setup.</p>
+      </div>
+      <div class="card card-hover reveal" style="--d:.05s">
+        <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M22 12h-4M6 12H2M12 6V2M12 22v-4"/><circle cx="12" cy="12" r="2"/></svg></span>
+        <h3>Smart entry zones</h3>
+        <p>Highlights entries near trend, support, resistance and demand-supply areas to avoid late entries.</p>
+      </div>
+      <div class="card card-hover reveal" style="--d:.1s">
+        <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <h3>Risk-reward planning</h3>
+        <p>Plan entry, target, stop-loss and trailing stop before you take a trade, not after.</p>
+      </div>
+      <div class="card card-hover reveal">
+        <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span>
+        <h3>Multi-timeframe confirmation</h3>
+        <p>Align higher and lower timeframes for cleaner, filtered setups instead of noisy moves.</p>
+      </div>
+      <div class="card card-hover reveal" style="--d:.05s">
+        <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+        <h3>Real-time alerts</h3>
+        <p>Popup and sound alerts keep you ready during fast-moving live market sessions.</p>
+      </div>
+      <div class="card card-hover reveal" style="--d:.1s">
+        <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m12 14 4-4M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>
+        <h3>Trap &amp; breakout filter</h3>
+        <p>Filters false breakouts and traps so you focus on trade quality, not quantity.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section wrap" style="padding-top:0">
+    <div class="grid-2">
+      <div class="reveal" style="position:relative">
+        __RADAR__
+        <div class="card" style="position:absolute;top:16px;left:0;padding:12px 16px;background:rgba(11,21,38,.85);backdrop-filter:blur(12px)">
+          <b style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500">Trend score</b>
+          <strong class="green" style="font-size:14px">Strong bullish</strong>
+        </div>
+        <div class="card" style="position:absolute;bottom:32px;right:0;padding:12px 16px;background:rgba(11,21,38,.85);backdrop-filter:blur(12px)">
+          <b style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500">Scanned setups</b>
+          <strong style="font-size:14px">24 this session</strong>
+        </div>
+      </div>
+      <div class="reveal" style="--d:.1s">
+        <span class="eyebrow">Trading analysis &amp; signal software</span>
+        <h2 style="font-size:clamp(26px,3.4vw,36px);margin-top:20px;text-wrap:balance">Built for beginners and active daily traders</h2>
+        <p style="margin-top:16px;font-size:15px;color:var(--muted)">Our software simplifies chart reading with smart scanning, technical indicators, trend tools and practical demo support. You get a cleaner workflow for intraday and positional trading decisions.</p>
+        <ul class="checks">
+          <li><span class="dot-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5L20 7"/></svg></span>NSE, options, equity, futures and commodity workflow</li>
+          <li><span class="dot-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5L20 7"/></svg></span>Multi-timeframe confirmation for disciplined trading</li>
+          <li><span class="dot-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5L20 7"/></svg></span>Training, installation and usage guidance included</li>
+          <li><span class="dot-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5L20 7"/></svg></span>Clean dashboard style for faster daily decisions</li>
+        </ul>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px">
+          <button class="btn btn-primary" data-demo>See it live</button>
+          <a class="btn btn-ghost" href="#about">About us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section wrap" style="padding-top:0">
+    <div class="section-head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>From first demo to a repeatable trade plan</h2>
+      <p>Three simple steps, with our team available for setup and usage guidance along the way.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><em>01</em><h3>Book a live demo</h3><p>Share your segment and experience level. Our team walks you through the platform live.</p></div>
+      <div class="step reveal" style="--d:.08s"><em>02</em><h3>Install &amp; configure</h3><p>Guided setup on your charting platform, with template and indicator settings applied for you.</p></div>
+      <div class="step reveal" style="--d:.16s"><em>03</em><h3>Trade with a plan</h3><p>Read signals, confirm entries and manage targets and stop-loss with a repeatable workflow.</p></div>
+    </div>
+  </div>
+
+  <div class="section wrap" style="padding-top:0">
+    <div class="cta-panel reveal">
+      <div class="cta-grid">
+        <div>
+          <span class="eyebrow">Live demo</span>
+          <h2>Ready to see AIM-X PRO live?</h2>
+          <p>Book a guided demo and understand the right setup for your segment. No card required, no pressure.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">
+            <button class="btn btn-white btn-lg" data-demo>Register for live demo</button>
+            <a class="btn btn-ghost btn-lg" href="tel:+919000000000">Call +91 90000 00000</a>
+          </div>
+        </div>
+        <div class="cta-list">
+          <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>Live chart walkthrough</div>
+          <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg>Signal &amp; trade-plan demo</div>
+          <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Setup and usage guidance</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="page" data-page="features">
+  <div class="page-hero wrap">
+    <div class="inner reveal">
+      <span class="eyebrow">All features</span>
+      <h1>Every tool you need for <span class="grad">clearer chart decisions</span></h1>
+      <p>AIM-X PRO combines signal generation, technical analysis and trade planning into one clean workflow — so you spend less time guessing and more time following a plan.</p>
+      <button class="btn btn-primary" data-demo>Request live demo</button>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-bottom:24px">
+    <div class="group reveal">
+      <div class="group-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8v8M19 8v8"/></svg>Signal engine</div>
+      <div class="grid-3">
+        <div class="card card-hover">
+          <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span>
+          <h3>Auto buy/sell signals</h3>
+          <p>Chart markers appear when a setup qualifies, with entry, exit, target and stop-loss levels mapped out.</p>
+        </div>
+        <div class="card card-hover">
+          <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span>
+          <h3>Smart entry zone detection</h3>
+          <p>Entries are highlighted near trend, support, resistance and demand-supply zones to reduce late chasing.</p>
+        </div>
+        <div class="card card-hover">
+          <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34H2v14.66h14.66A10 10 0 0 0 19.07 4.93z"/><path d="M12 12h.01"/><path d="M8 12h.01"/></svg></span>
+          <h3>Trap &amp; false breakout filter</h3>
+          <p>Noise, whipsaws and fake breakouts are filtered so you only act on cleaner setups.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="group reveal">
+      <div class="group-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8v8M19 8v8"/></svg>Analysis &amp; planning</div>
+      <div class="grid-3">
+        <div class="card card-hover">
+          <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span>
+          <h3>Multi-timeframe confirmation</h3>
+          <p>Compare higher and lower timeframes before committing, keeping you aligned with the dominant trend.</p>
+        </div>
+        <div class="card card-hover">
+          <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <h3>Risk-reward planning</h3>
+          <p>Plan entry, target, stop-loss and trailing stop with a consistent ratio before you take the trade.</p>
+        </div>
+        <div class="card card-hover">
+          <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 4h-7l-2-2H3a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h7l2 2h7a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1z"/><path d="M12 9v6M9 12h6"/></svg></span>
+          <h3>Support &amp; resistance mapping</h3>
+          <p>Key levels are plotted automatically, improving chart clarity and breakout planning.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="group reveal">
+      <div class="group-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8v8M19 8v8"/></svg>Execution &amp; support</div>
+      <div class="grid-3">
+        <div class="card card-hover">
+          <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+          <h3>Real-time signal alerts</h3>
+          <p>Popup and sound alerts keep you ready during fast sessions without staring at charts all day.</p>
+        </div>
+        <div class="card card-hover">
+          <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m9 15 2 2 4-4"/></svg></span>
+          <h3>Multi-platform charts</h3>
+          <p>Designed for popular charting workflows so the indicators fit how you already trade.</p>
+        </div>
+        <div class="card card-hover">
+          <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+          <h3>Guided onboarding</h3>
+          <p>Installation help, template setup and usage training from our team, plus a live demo before you decide.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section wrap" style="padding-top:32px">
+    <div class="grid-2">
+      <div class="reveal">
+        <div class="terminal" style="padding:12px">__CHART__</div>
+      </div>
+      <div class="reveal" style="--d:.1s">
+        <div class="section-head left">
+          <span class="eyebrow">Inside the platform</span>
+          <h2>Signals, levels and alerts in one view</h2>
+          <p>No clutter. Every element on the chart has a purpose, and every signal comes with a plan.</p>
+        </div>
+        <ul class="checks">
+          <li><span class="dot-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5L20 7"/></svg></span>Signals filtered by trend, momentum and volatility</li>
+          <li><span class="dot-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5L20 7"/></svg></span>Target and stop-loss levels drawn automatically</li>
+          <li><span class="dot-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5L20 7"/></svg></span>Alerts for entries, exits and level breaks</li>
+          <li><span class="dot-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5L20 7"/></svg></span>Dashboard view for quick daily market review</li>
+          <li><span class="dot-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5L20 7"/></svg></span>Works for intraday, swing, options and commodity</li>
+          <li><span class="dot-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5L20 7"/></svg></span>Training resources and guided live sessions</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-bottom:64px">
+    <div class="grid-3">
+      <div class="card reveal" style="background:linear-gradient(to bottom,rgba(255,255,255,.05),transparent)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"><path d="m12 14 4-4M3.34 19a10 10 0 1 1 17.32 0"/></svg><h3>Trade quality focus</h3><p>Fewer, better setups instead of constant action.</p></div>
+      <div class="card reveal" style="background:linear-gradient(to bottom,rgba(255,255,255,.05),transparent);--d:.06s"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg><h3>Trend-first approach</h3><p>Entries align with the dominant trend and momentum.</p></div>
+      <div class="card reveal" style="background:linear-gradient(to bottom,rgba(255,255,255,.05),transparent);--d:.12s"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M22 12h-4M6 12H2M12 6V2M12 22v-4"/><circle cx="12" cy="12" r="2"/></svg><h3>Level-aware entries</h3><p>Signals respect support, resistance and demand zones.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSIGHTS / FAQ ============ -->
+<section class="page" data-page="insights">
+  <div class="page-hero wrap">
+    <div class="inner reveal">
+      <span class="eyebrow">Insights &amp; help</span>
+      <h1>Frequently asked <span class="grad">questions</span></h1>
+      <p>Quick answers about the demo, features, supported segments and usage support. If your question is not here, our team is one message away.</p>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-bottom:40px">
+    <div class="grid-2 faq-layout" style="align-items:start;gap:32px">
+      <div class="faq reveal" id="faqList"></div>
+      <div class="reveal" style="--d:.1s;display:flex;flex-direction:column;gap:16px">
+        <div class="cta-panel" style="padding:24px">
+          <div style="position:relative">
+            <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>
+            <h2 style="font-size:18px;margin-top:16px">Still have a question?</h2>
+            <p style="margin-top:8px;font-size:14px;color:var(--muted)">Talk to our team about your segment, experience level and the right setup for you.</p>
+            <button class="btn btn-primary btn-block" data-demo style="margin-top:20px">Book a live demo</button>
+            <a class="btn btn-ghost btn-block" href="#contact" style="margin-top:12px">Contact us</a>
+          </div>
+        </div>
+        <div class="card">
+          <span class="icon-tile" style="border-color:var(--line);background:rgba(255,255,255,.05)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/></svg></span>
+          <h3 style="margin-top:16px;font-size:18px">Support hours</h3>
+          <p style="margin-top:8px">Mon–Fri, 9:00 AM – 7:00 PM IST</p>
+          <a href="mailto:hello@aimxpro.com" style="display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:14px;font-weight:500;color:#7dd3fc">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            hello@aimxpro.com
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-bottom:64px">
+    <div class="card" style="padding:32px">
+      <h2 style="font-size:22px">Ready to see AIM-X PRO live?</h2>
+      <p style="margin-top:8px;font-size:14px;color:var(--muted);max-width:36rem">Book a guided demo and understand the right workflow for your market segment.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px">
+        <button class="btn btn-white" data-demo>Register for live demo</button>
+        <a class="btn btn-ghost" href="tel:+919000000000">Call +91 90000 00000</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="page" data-page="about">
+  <div class="page-hero wrap">
+    <div class="inner reveal">
+      <span class="eyebrow">About AIM-X Technologies</span>
+      <h1>Trading tools built around <span class="grad">discipline</span>, not hype</h1>
+      <p>AIM-X PRO was created for traders who want a repeatable process: clear signals, defined risk and a chart that tells them what to do next.</p>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-bottom:56px">
+    <div class="banner-wrap reveal">
+      <img src="__BANNER__" alt="AIM-X PRO brand banner" />
+      <div class="banner-fade"></div>
+      <div class="banner-cap">
+        <div>
+          <small>Smarter Trading. Greater Possibilities.</small>
+          <strong>AIM-X PRO</strong>
+        </div>
+        <span class="muted" style="font-size:12px">by AIM-X Technologies</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section wrap" style="padding-top:0">
+    <div class="grid-2" style="align-items:start">
+      <div class="reveal">
+        <div class="section-head left">
+          <span class="eyebrow">Our story</span>
+          <h2>We built the tool we wished we had</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px;margin-top:20px;font-size:15px;color:var(--muted)">
+          <p>Most traders do not fail because they lack information. They fail because the chart is noisy, the plan is unclear and the decision happens too late. AIM-X PRO was built to fix that specific problem.</p>
+          <p>Our team combines years of market experience with a simple belief: a signal is only useful if it comes with context — trend, level, target and stop-loss. That is why every signal in the platform is presented as a complete trade plan.</p>
+          <p>From the first demo to post-setup support, we work with traders across intraday, positional, options, futures and commodity segments to keep the workflow practical.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px">
+          <button class="btn btn-primary" data-demo>Meet the platform live</button>
+          <a class="btn btn-ghost" href="mailto:hello@aimxpro.com">Talk to us</a>
+        </div>
+      </div>
+      <div class="reveal" style="--d:.1s;display:grid;gap:16px;grid-template-columns:1fr 1fr">
+        <div class="card"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><b style="display:block;font-family:var(--font-display);font-size:24px;margin-top:16px">Active</b><span class="muted" style="font-size:12px">Trader community</span></div>
+        <div class="card"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.8 5.66-5.66 1.8 1.8-5.66z"/></svg><b style="display:block;font-family:var(--font-display);font-size:24px;margin-top:16px">6</b><span class="muted" style="font-size:12px">Market segments covered</span></div>
+        <div class="card"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><b style="display:block;font-family:var(--font-display);font-size:24px;margin-top:16px">Guided</b><span class="muted" style="font-size:12px">Setup &amp; onboarding</span></div>
+        <div class="card"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><b style="display:block;font-family:var(--font-display);font-size:24px;margin-top:16px">1 : 3</b><span class="muted" style="font-size:12px">Risk-reward planning</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-bottom:56px">
+    <div class="section-head reveal">
+      <span class="eyebrow">What we value</span>
+      <h2>Principles behind the platform</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal" style="background:linear-gradient(to bottom,rgba(255,255,255,.05),transparent)"><span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><h3>Clarity over clutter</h3><p>Every feature exists to make a chart decision simpler, not to add noise.</p></div>
+      <div class="card reveal" style="background:linear-gradient(to bottom,rgba(255,255,255,.05),transparent);--d:.06s"><span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Risk first</h3><p>Trade planning starts with stop-loss and position sizing, not with targets.</p></div>
+      <div class="card reveal" style="background:linear-gradient(to bottom,rgba(255,255,255,.05),transparent);--d:.12s"><span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></svg></span><h3>Practical learning</h3><p>Training is hands-on. You learn the workflow on a live chart, not from a manual.</p></div>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-bottom:64px">
+    <div class="card reveal" style="padding:32px">
+      <h2 style="font-size:22px">Want to see how it works in practice?</h2>
+      <p style="margin-top:8px;font-size:14px;color:var(--muted);max-width:36rem">Book a guided demo and we will map the workflow to your segment.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px">
+        <button class="btn btn-white" data-demo>Register for live demo</button>
+        <a class="btn btn-ghost" href="tel:+919000000000">Call +91 90000 00000</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="page" data-page="contact">
+  <div class="page-hero wrap">
+    <div class="inner reveal">
+      <span class="eyebrow">Contact us</span>
+      <h1>Let&apos;s find the right setup <span class="grad">for you</span></h1>
+      <p>Have a question about the demo, compatibility or onboarding? Send us a message and our team will get back to you during business hours.</p>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-bottom:64px">
+    <div class="grid-2 contact-layout" style="align-items:start;gap:32px">
+      <div class="reveal" style="display:flex;flex-direction:column;gap:16px">
+        <div class="info-grid">
+          <div class="info-tile"><span class="icon-tile" style="width:36px;height:36px;border-radius:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><small>Sales &amp; demo</small><a href="tel:+919000000000">+91 90000 00000</a></div>
+          <div class="info-tile"><span class="icon-tile" style="width:36px;height:36px;border-radius:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><small>Support</small><a href="tel:+919000000001">+91 90000 00001</a></div>
+          <div class="info-tile"><span class="icon-tile" style="width:36px;height:36px;border-radius:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><small>Email</small><a href="mailto:hello@aimxpro.com">hello@aimxpro.com</a></div>
+          <div class="info-tile"><span class="icon-tile" style="width:36px;height:36px;border-radius:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span><small>Office</small><strong>Trading Tech Park, Sector 5, India</strong></div>
+          <div class="info-tile"><span class="icon-tile" style="width:36px;height:36px;border-radius:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><small>Hours</small><strong>Mon–Fri, 9:00 AM – 7:00 PM IST</strong></div>
+        </div>
+        <div class="card" style="background:linear-gradient(135deg,rgba(56,189,248,.1),transparent)">
+          <h3 style="margin-top:0;font-size:16px">Prefer to see it first?</h3>
+          <p>Book a live demo and we will walk you through the platform on a live chart before anything else.</p>
+          <a href="#insights" style="display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:14px;font-weight:500;color:#7dd3fc">Read the common questions →</a>
+        </div>
+      </div>
+
+      <div class="card reveal" style="--d:.1s;padding:28px">
+        <h2 style="font-size:20px">Send us a message</h2>
+        <p style="margin-top:4px;margin-bottom:24px;font-size:14px;color:var(--muted)">Fill in your details and we will reach out shortly.</p>
+        <form id="contactForm" novalidate>
+          <div class="form-grid">
+            <div class="form-grid two">
+              <div class="field"><label for="c-name">Full name</label><input id="c-name" name="name" required placeholder="Your name" /></div>
+              <div class="field"><label for="c-phone">Phone / WhatsApp</label><input id="c-phone" name="phone" required inputmode="tel" placeholder="+91 90000 00000" /></div>
+            </div>
+            <div class="field"><label for="c-email">Email address</label><input id="c-email" name="email" type="email" required placeholder="you@example.com" /></div>
+            <div class="field"><label for="c-segment">Market segment</label>
+              <select id="c-segment" name="segment">
+                <option value="">Select a segment</option>
+                <option>Intraday / Equity</option><option>NSE Futures</option><option>NSE Options</option>
+                <option>Commodity</option><option>Positional / Swing</option><option>Not sure yet</option>
+              </select>
+            </div>
+            <div class="field"><label for="c-message">Message (optional)</label><textarea id="c-message" name="message" rows="3" placeholder="Tell us what you would like to see in the demo"></textarea></div>
+          </div>
+          <button class="btn btn-primary btn-block btn-lg" type="submit" style="margin-top:18px">Send message
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <p class="form-note" style="margin-top:12px">By submitting, you agree to be contacted about AIM-X PRO. We never share your details.</p>
+        </form>
+        <div class="form-ok" id="contactOk">
+          <span class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></span>
+          <div><h3 style="font-size:18px">Message ready</h3><p style="margin-top:6px;font-size:14px;color:var(--muted)">Your email app will open with the details. Send it to reach our team.</p></div>
+          <button class="btn btn-ghost btn-sm" type="button" id="contactAgain">Send another message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POLICIES ============ -->
+<section class="page" data-page="policy">
+  <div class="page-hero wrap">
+    <div class="inner reveal">
+      <span class="eyebrow">Legal</span>
+      <h1 id="policyTitle">Policy</h1>
+      <p id="policyIntro"></p>
+    </div>
+  </div>
+  <div class="wrap" style="padding-bottom:64px">
+    <div style="max-width:760px" id="policyBody"></div>
+    <a class="back-link" href="#home">← Back to home</a>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="#home">
+          <img src="__LOGO__" alt="AIM-X PRO logo" />
+          <span><span class="brand-name">AIM-X PRO</span><span class="brand-sub">by AIM-X Technologies</span></span>
+        </a>
+        <p class="footer-about">Buy/sell signal and technical analysis software built for intraday, positional, NSE, options and commodity traders who want clear chart decisions.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#insights">Insights</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#policy/privacy">Privacy Policy</a></li>
+          <li><a href="#policy/disclaimer">Disclaimer</a></li>
+          <li><a href="#policy/refund">Refund Policy</a></li>
+          <li><a href="#policy/terms">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact">
+          <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+919000000000">+91 90000 00000</a></div>
+          <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><a href="mailto:hello@aimxpro.com">hello@aimxpro.com</a></div>
+          <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>Trading Tech Park, Sector 5, India</span></div>
+          <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg><a href="https://www.youtube.com/" target="_blank" rel="noreferrer">Watch tutorials</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> AIM-X PRO. All rights reserved.</p>
+      <p>Disclaimer: AIM-X PRO provides trading analysis software and software-generated signals for informational purposes only. Trading involves market risk; no profit or result is guaranteed.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ DEMO MODAL ============ -->
+<div class="modal" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoTitle">
+  <div class="modal-overlay" data-close-modal></div>
+  <div class="modal-box">
+    <button class="modal-close" data-close-modal aria-label="Close">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="modal-head">
+      <div class="modal-brand">
+        <img src="__LOGO__" alt="AIM-X PRO logo" />
+        <div><small>AIM-X Technologies</small><strong>AIM-X PRO</strong></div>
+      </div>
+      <h2 id="demoTitle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.94 14.06 14.06 9.94M15 6l3 3M6 21l3-3M18 3l3 3-3 3-3-3zM3 18l3 3-3 3-3-3z"/></svg>Book a free live demo</h2>
+      <p>See how AIM-X PRO signals, targets and stop-loss levels work on a live chart. Fill in your details and our team will call you.</p>
+      <div class="modal-pills">
+        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>15-minute guided walkthrough</span>
+        <span>No card required</span>
+      </div>
+    </div>
+    <div class="modal-body">
+      <form id="demoForm" novalidate>
+        <div class="form-grid">
+          <div class="form-grid two">
+            <div class="field"><label for="d-name">Full name</label><input id="d-name" name="name" required placeholder="Your name" /></div>
+            <div class="field"><label for="d-phone">Phone / WhatsApp</label><input id="d-phone" name="phone" required inputmode="tel" placeholder="+91 90000 00000" /></div>
+          </div>
+          <div class="field"><label for="d-email">Email address</label><input id="d-email" name="email" type="email" required placeholder="you@example.com" /></div>
+          <div class="field"><label for="d-segment">Market segment</label>
+            <select id="d-segment" name="segment">
+              <option value="">Select a segment</option>
+              <option>Intraday / Equity</option><option>NSE Futures</option><option>NSE Options</option>
+              <option>Commodity</option><option>Positional / Swing</option><option>Not sure yet</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg" type="submit" style="margin-top:18px">Book my live demo
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <p class="form-note" style="margin-top:12px">By submitting, you agree to be contacted about AIM-X PRO. We never share your details.</p>
+      </form>
+      <div class="form-ok" id="demoOk">
+        <span class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></span>
+        <div><h3 style="font-size:18px">Request ready</h3><p style="margin-top:6px;font-size:14px;color:var(--muted)">Your email app will open with your details. Send it to reach our team instantly.</p></div>
+        <a class="btn btn-ghost btn-sm" id="demoMailLink" href="mailto:hello@aimxpro.com">Email us directly</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var CONTACT_EMAIL = "hello@aimxpro.com";
+
+  /* ---------- icons reused in JS-rendered content ---------- */
+  var chev = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>';
+
+  /* ---------- FAQ ---------- */
+  var faqs = [
+    ["What is AIM-X PRO?", "AIM-X PRO is a buy/sell signal and technical analysis software platform for active stock market traders. It plots signals on your chart with entry, target and stop-loss planning."],
+    ["Can I request a live demo before I decide?", "Yes. Register for a live demo from any page and our team will walk you through the platform on a live chart before you choose anything."],
+    ["Which market segments are supported?", "The workflow covers NSE equity, futures, options, commodity, intraday and positional trading. Our team can confirm the best setup for your segment during the demo."],
+    ["Does the software show target and stop-loss?", "Yes. Signals are presented with a trade plan that includes entry, exit, target and stop-loss style levels so you can manage risk before entering."],
+    ["Is training available after setup?", "Yes. Demo guidance, installation help and usage support are included so you understand the features and how to read the signals."],
+    ["Do I need to watch charts all day?", "No. Real-time popup and sound alerts notify you when a signal or level break happens, so you can stay updated without staring at screens."],
+    ["Which platforms does it work with?", "AIM-X PRO is built for common charting workflows, including popular desktop and multi-platform charting tools. Our team confirms compatibility for your setup."],
+    ["How do I get started?", "Book a live demo, share your segment and experience level, and our team will guide you through setup and the first steps on a live chart."]
+  ];
+  var faqList = document.getElementById("faqList");
+  if (faqList) {
+    faqList.innerHTML = faqs.map(function (f, i) {
+      return '<details' + (i === 0 ? ' open' : '') + '>' +
+        '<summary><span class="num">' + String(i + 1).padStart(2, "0") + '</span><span>' + f[0] + '</span>' + chev + '</summary>' +
+        '<div class="answer">' + f[1] + '</div></details>';
+    }).join("");
+  }
+
+  /* ---------- policies ---------- */
+  var policies = {
+    privacy: {
+      title: "Privacy Policy",
+      intro: "This policy explains what information we collect when you use this website or request a demo, and how we use it.",
+      sections: [
+        ["Information we collect", ["When you submit a demo or contact request, we collect the details you provide: your name, email address, phone number, market segment and message.", "We may also collect basic technical information such as browser type and pages visited to improve the website experience."]],
+        ["How we use your information", ["Your details are used to contact you about your demo request, answer your questions and provide support for the software.", "We do not sell your personal information to third parties."]],
+        ["Data retention", ["Request details are retained only as long as needed to follow up on your enquiry or as required by applicable law."]],
+        ["Contact", ["For any privacy-related request, write to us at " + CONTACT_EMAIL + "."]]
+      ]
+    },
+    disclaimer: {
+      title: "Disclaimer",
+      intro: "AIM-X PRO provides trading analysis software and software-generated signals for informational purposes only.",
+      sections: [
+        ["No investment advice", ["Nothing on this website or inside the software constitutes investment advice, a recommendation or a solicitation to buy or sell any security.", "Signals and analysis are tools to support your own research and decision-making."]],
+        ["Market risk", ["Trading and investing in securities, futures, options and commodities involve substantial risk of loss.", "No profit, return or result is guaranteed. Past performance or examples are not indicative of future results."]],
+        ["Your responsibility", ["You are solely responsible for your trading decisions, position sizing and risk management. Please evaluate all information independently before trading."]]
+      ]
+    },
+    refund: {
+      title: "Refund Policy",
+      intro: "We want you to understand exactly what you are getting before any purchase. Please review this policy carefully.",
+      sections: [
+        ["Demo before purchase", ["We encourage every user to attend a live demo and confirm compatibility before purchasing."]],
+        ["Digital products", ["Because software and subscription access are delivered digitally and immediately, refunds are considered on a case-by-case basis.", "Requests made within the first few days of activation, where a genuine technical issue cannot be resolved, will be reviewed by our support team."]],
+        ["How to request", ["Contact us at " + CONTACT_EMAIL + " with your order details and a description of the issue. Our team will respond with the next steps."]]
+      ]
+    },
+    terms: {
+      title: "Terms & Conditions",
+      intro: "By using this website and the AIM-X PRO software, you agree to the terms below.",
+      sections: [
+        ["License and use", ["Access to the software is provided for your personal use. You may not resell, redistribute or share your access credentials."]],
+        ["No guaranteed outcomes", ["The software provides analysis and signal tools. It does not guarantee trading results, accuracy or profitability."]],
+        ["Support", ["Setup and usage support is provided during business hours. Response times may vary based on volume."]],
+        ["Changes", ["We may update these terms from time to time. Continued use of the website or software means you accept the updated terms."]]
+      ]
+    }
+  };
+
+  var policyTitle = document.getElementById("policyTitle");
+  var policyIntro = document.getElementById("policyIntro");
+  var policyBody = document.getElementById("policyBody");
+
+  function renderPolicy(slug) {
+    var p = policies[slug];
+    if (!p) return false;
+    policyTitle.textContent = p.title;
+    policyIntro.textContent = p.intro;
+    policyBody.innerHTML = p.sections.map(function (s) {
+      return '<div class="policy"><h2>' + s[0] + '</h2>' + s[1].map(function (t) { return "<p>" + t + "</p>"; }).join("") + '</div>';
+    }).join("");
+    document.title = p.title + " | AIM-X PRO";
+    return true;
+  }
+
+  /* ---------- routing ---------- */
+  var pages = document.querySelectorAll("[data-page]");
+  var navLinks = document.querySelectorAll("[data-nav]");
+  var titles = {
+    home: "AIM-X PRO — Buy/Sell Signal & Trading Analysis Software",
+    features: "Features | AIM-X PRO",
+    insights: "Insights & Help | AIM-X PRO",
+    about: "About | AIM-X PRO",
+    contact: "Contact | AIM-X PRO",
+    policy: "Legal | AIM-X PRO"
+  };
+
+  function route() {
+    var hash = (location.hash || "#home").replace(/^#/, "");
+    var parts = hash.split("/");
+    var name = parts[0] || "home";
+    var isPolicy = name === "policy";
+
+    if (isPolicy && !renderPolicy(parts[1])) {
+      name = "home";
+    }
+
+    var found = false;
+    pages.forEach(function (page) {
+      var match = page.getAttribute("data-page") === (isPolicy ? "policy" : name);
+      page.classList.toggle("active", match);
+      if (match) found = true;
+    });
+    if (!found) {
+      var home = document.querySelector('[data-page="home"]');
+      if (home) home.classList.add("active");
+      name = "home";
+    }
+
+    navLinks.forEach(function (link) {
+      link.classList.toggle("active", link.getAttribute("data-nav") === name);
+    });
+
+    if (!isPolicy) document.title = titles[name] || titles.home;
+    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+    closeMenu();
+    revealScan();
+  }
+
+  window.addEventListener("hashchange", route);
+
+  /* ---------- reveal on scroll ---------- */
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function revealScan() {
+    var items = document.querySelectorAll(".reveal");
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      items.forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -60px 0px", threshold: 0.05 });
+    items.forEach(function (el) {
+      if (!el.classList.contains("in")) io.observe(el);
+    });
+  }
+
+  /* ---------- header scroll ---------- */
+  var header = document.getElementById("siteHeader");
+  function onScroll() {
+    if (!header) return;
+    header.classList.toggle("scrolled", window.scrollY > 12);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- mobile menu ---------- */
+  var menu = document.getElementById("mobileMenu");
+  var scrim = document.getElementById("scrim");
+  var menuBtn = document.getElementById("menuBtn");
+  function closeMenu() {
+    if (!menu) return;
+    menu.classList.remove("open");
+    scrim.classList.remove("open");
+    menu.setAttribute("aria-hidden", "true");
+    menuBtn.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+  }
+  if (menuBtn) {
+    menuBtn.addEventListener("click", function () {
+      menu.classList.add("open");
+      scrim.classList.add("open");
+      menu.setAttribute("aria-hidden", "false");
+      menuBtn.setAttribute("aria-expanded", "true");
+      document.body.style.overflow = "hidden";
+    });
+    document.getElementById("menuClose").addEventListener("click", closeMenu);
+    scrim.addEventListener("click", closeMenu);
+  }
+
+  /* ---------- demo modal ---------- */
+  var modal = document.getElementById("demoModal");
+  var lastFocus = null;
+  function openModal() {
+    lastFocus = document.activeElement;
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    var first = document.getElementById("d-name");
+    if (first) setTimeout(function () { first.focus(); }, 60);
+  }
+  function closeModal() {
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll("[data-demo]").forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      openModal();
+    });
+  });
+  modal.querySelectorAll("[data-close-modal]").forEach(function (el) {
+    el.addEventListener("click", closeModal);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      if (modal.classList.contains("open")) closeModal();
+      closeMenu();
+    }
+  });
+
+  /* auto-open once per session shortly after load */
+  try {
+    if (!/[?&]nodemo=1/.test(location.search) && !sessionStorage.getItem("aimx-demo-popup-seen")) {
+      setTimeout(function () {
+        sessionStorage.setItem("aimx-demo-popup-seen", "1");
+        openModal();
+      }, 1400);
+    }
+  } catch (err) {}
+
+  /* ---------- forms -> mailto ---------- */
+  function buildMailto(subjectPrefix, data) {
+    var lines = [
+      "Name: " + data.name,
+      "Email: " + data.email,
+      "Phone: " + data.phone
+    ];
+    if (data.segment) lines.push("Market segment: " + data.segment);
+    if (data.message) lines.push("Message: " + data.message);
+    return "mailto:" + CONTACT_EMAIL +
+      "?subject=" + encodeURIComponent(subjectPrefix + " — " + data.name) +
+      "&body=" + encodeURIComponent(lines.join("\n"));
+  }
+
+  function collect(form) {
+    return {
+      name: (form.elements.name.value || "").trim(),
+      email: (form.elements.email.value || "").trim(),
+      phone: (form.elements.phone.value || "").trim(),
+      segment: (form.elements.segment.value || "").trim(),
+      message: form.elements.message ? (form.elements.message.value || "").trim() : ""
+    };
+  }
+
+  function valid(data, form) {
+    var ok = true;
+    ["name", "phone", "email"].forEach(function (key) {
+      var input = form.elements[key];
+      if (!data[key] || (key === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email))) {
+        input.style.borderColor = "rgba(248,113,113,.7)";
+        ok = false;
+      } else {
+        input.style.borderColor = "";
+      }
+    });
+    return ok;
+  }
+
+  var demoForm = document.getElementById("demoForm");
+  var demoOk = document.getElementById("demoOk");
+  if (demoForm) {
+    demoForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var data = collect(demoForm);
+      if (!valid(data, demoForm)) return;
+      var href = buildMailto("Live demo request", data);
+      var link = document.getElementById("demoMailLink");
+      if (link) link.setAttribute("href", href);
+      demoForm.style.display = "none";
+      demoOk.classList.add("show");
+      window.location.href = href;
+    });
+  }
+
+  var contactForm = document.getElementById("contactForm");
+  var contactOk = document.getElementById("contactOk");
+  if (contactForm) {
+    contactForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var data = collect(contactForm);
+      if (!valid(data, contactForm)) return;
+      var href = buildMailto("Website enquiry", data);
+      contactForm.style.display = "none";
+      contactOk.classList.add("show");
+      var btn = document.getElementById("contactAgain");
+      if (btn) btn.onclick = function () {
+        contactForm.reset();
+        contactForm.style.display = "";
+        contactOk.classList.remove("show");
+      };
+      window.location.href = href;
+    });
+  }
+
+  /* ---------- init ---------- */
+  var year = document.getElementById("year");
+  if (year) year.textContent = String(new Date().getFullYear());
+  route();
+  revealScan();
+  window.addEventListener("load", revealScan);
+  setTimeout(function () {
+    document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+  }, 1600);
+})();
+</script>
+</body>
+</html>
